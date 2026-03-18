@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wikipedia Word Hunt</title>
+    <link rel="stylesheet" th:href="@{/wikiGame.css}" />
+  </head>
+  <body>
+    <header>
+      <h1>Wikipedia Word Hunt</h1>
+    </header>
+
+    <div class="main-content">
+      <!-- Game Start and Restart -->
+      <div class="button-group">
+        <form th:action="@{/gameStartOver}" method="post">
+          <button>Restart Game</button>
+        </form>
+        <form th:action="@{/gameStartRandom}" method="post">
+          <button>Start Game Random</button>
+        </form>
+      </div>
+
+      <!-- Start with Selected Inputs -->
+      <div class="button-group">
+        <form th:action="@{/gameStartSelect}" method="post">
+          <input
+            type="text"
+            name="start"
+            placeholder="Starting Wikipedia Link"
+            required
+          />
+          <input
+            type="text"
+            name="end"
+            placeholder="Target Wikipedia Link"
+            required
+          />
+          <button>Start Game</button>
+        </form>
+      </div>
+
+      <!-- Current Game Inputs and Stats -->
+      <div class="game-stats">
+        <p>Start: [[${firstLink}]]</p>
+        <p>Turns: [[${score}]]</p>
+        <p>[[${winMessage}]]</p>
+        <form th:action="@{/gameRun}" method="post">
+          <input
+            type="text"
+            name="nextDestination"
+            placeholder="Next Destination"
+            required
+          />
+        </form>
+        <form th:action="@{/previousLink}" method="post">
+          <button>Previous Page</button>
+        </form>
+      </div>
+
+      <!-- Wiki frames side by side -->
+      <div class="iframe-container">
+        <div class="iframe-box">
+          <p>Current Page: [[${currentLink}]]</p>
+          <iframe th:src="${currentLink}"></iframe>
+        </div>
+        <div class="iframe-box">
+          <p>Target Page: [[${targetLink}]]</p>
+          <iframe th:src="${targetLink}"></iframe>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

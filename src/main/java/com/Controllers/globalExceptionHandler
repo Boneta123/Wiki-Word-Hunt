@@ -1,0 +1,8 @@
+@ControllerAdvice //Wrapper for all controllers
+public class globalExceptionHandler {
+
+    @ExceptionHandler(Exception.class) //Defines what to do for certain errors (Exception.class is generic exceptions)
+    public String handleAllExceptions(Model model) {
+        return "redirect:/";
+    }
+}
